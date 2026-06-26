@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Еда Без Вреда</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2e7d32;
+      --secondary-color: #81c784;
+      --bg-color: #f1f8e9;
+      --card-bg: #ffffff;
+      --text-color: #333333;
+      --text-muted: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding-bottom: 80px; /* Отступ для фиксированной кнопки внизу */
+    }
+
+    /* Шапка профиля */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 20px;
+      text-align: center;
+    }
+
+    .logo-container {
+      width: 90px;
+      height: 90px;
+      background-color: var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+
+    .logo-container i {
+      color: white;
+      font-size: 45px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1b5e20;
+      margin-bottom: 5px;
+    }
+
+    .instagram-handle {
+      font-size: 14px;
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    /* Контент и карточки */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-box {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1b5e20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #f0f0f0;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-right: 90px; /* Чтобы текст не заходил на кнопку цены */
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .price-badge {
+      background-color: #f1f8e9;
+      color: var(--primary-color);
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .add-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Кнопка заказа внизу */
+    .fixed-action-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 30px);
+      max-width: 470px;
+      background-color: #00c853;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .category-divider {
+      background-color: #1b5e20;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-container">
+      <i class="fa-solid fa-leaf"></i>
+    </div>
+    <h1 class="title">Еда Без Вреда</h1>
+    <a href="https://instagram.com/eda_bez_vreda04" class="instagram-handle">@eda_bez_vreda04</a>
+  </div>
+
+  <div class="container">
+    
+    <div class="section-box">
+      <div class="section-title">
+        <i class="fa-regular fa-calendar-days"></i> ПРОГРАММЫ ПИТАНИЯ НА 30 ДНЕЙ
+      </div>
+
+      <div class="card">
+        <div class="card-title">Рацион на месяц (до 1600 ккал)</div>
+        <div class="card-text">Завтрак, обед, ужин и перекус каждый день. Без глютена, сахара и трансжиров</div>
+        <div class="card-footer">
+          <span class="price-badge">170 000 ₸</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Рацион на месяц (от 1700 ккал)</div>
+        <div class="card-text">Сытный сбалансированный рацион для поддержания веса или активного образа жизни</div>
+        <div class="card-footer">
+          <span class="price-badge">190 000 ₸</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Пробный день питания</div>
+        <div class="card-text">Тест-драйв нашего формата: полноценный дневной рацион еды с бесплатной доставкой</div>
+        <div class="card-footer">
+          <span class="price-badge">7 800 ₸</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-divider">
+      БЕЛКОВЫЕ ЗАВТРАКИ
+    </div>
+
+  </div>
+
+  <a href="https://wa.me/77022858442" class="fixed-action-btn">
+    <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> Связаться и сделать заказ
+  </a>
+
+</body>
+</html>
